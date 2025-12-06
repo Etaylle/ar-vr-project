@@ -1,0 +1,132 @@
+<!-- AR Ludo Game - Fixed Version -->
+
+<!-- Single A-Frame Scene -->
+<a-scene
+  xrweb="allowedDevices: any"
+  xrextras-gesture-detector
+  xrextras-almost-there
+  xrextras-loading
+  xrextras-runtime-error
+  xrextras-tap-recenter
+  renderer="colorManagement: true"
+  ludo-game>
+  
+  <!-- Camera with cursor for raycasting -->
+  <a-camera
+    position="0 8 8"
+    raycaster="objects: .raycastable"
+    cursor="fuse: false; rayOrigin: mouse;">
+  </a-camera>
+
+  <!-- Invisible ground plane for detecting taps -->
+  <a-plane
+    id="ground-plane"
+    class="raycastable"
+    rotation="-90 0 0"
+    width="100"
+    height="100"
+    visible="false"
+    material="opacity: 0; transparent: true">
+  </a-plane>
+
+  <!-- Ludo Board (initially hidden, appears when placed) -->
+  <a-entity id="ludo-board" visible="false">
+    <!-- Board Base -->
+    <a-box width="1.6" height="0.04" depth="1.6" color="#F4E4C1" shadow="cast: true; receive: true">
+    </a-box>
+
+    <!-- Red Corner (Home) -->
+    <a-plane position="-0.6 0.025 -0.6" rotation="-90 0 0" width="0.5" height="0.5" color="#FF6B6B">
+    </a-plane>
+
+    <!-- Blue Corner -->
+    <a-plane position="0.6 0.025 -0.6" rotation="-90 0 0" width="0.5" height="0.5" color="#4ECDC4">
+    </a-plane>
+
+    <!-- Yellow Corner -->
+    <a-plane position="0.6 0.025 0.6" rotation="-90 0 0" width="0.5" height="0.5" color="#FFE66D">
+    </a-plane>
+
+    <!-- Green Corner -->
+    <a-plane position="-0.6 0.025 0.6" rotation="-90 0 0" width="0.5" height="0.5" color="#95E1D3">
+    </a-plane>
+
+    <!-- Center Home Area -->
+    <a-circle position="0 0.026 0" rotation="-90 0 0" radius="0.15" color="#FFD700"></a-circle>
+
+    <!-- Game Path Spaces -->
+    <!-- Top path -->
+    <a-circle position="0 0.026 -0.6" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="0 0.026 -0.4" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="0 0.026 -0.2" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+
+    <!-- Right path -->
+    <a-circle position="0.6 0.026 0" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="0.4 0.026 0" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="0.2 0.026 0" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+
+    <!-- Bottom path -->
+    <a-circle position="0 0.026 0.6" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="0 0.026 0.4" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="0 0.026 0.2" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+
+    <!-- Left path -->
+    <a-circle position="-0.6 0.026 0" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="-0.4 0.026 0" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+    <a-circle position="-0.2 0.026 0" rotation="-90 0 0" radius="0.06" color="#FFFFFF"></a-circle>
+  </a-entity>
+
+  <!-- Player Piece (Red) -->
+  <a-cylinder
+    id="player-piece"
+    radius="0.05"
+    height="0.12"
+    color="#FF0000"
+    position="-0.6 0 -0.6"
+    visible="false"
+    shadow="cast: true">
+    <a-sphere radius="0.05" position="0 0.06 0" color="#FF0000"></a-sphere>
+  </a-cylinder>
+
+  <!-- Dice (3D) -->
+  <a-entity id="dice-3d" visible="false">
+    <a-box
+      width="0.15"
+      height="0.15"
+      depth="0.15"
+      color="#FFFFFF"
+      position="0 0.5 0.5"
+      shadow="cast: true">
+      <a-circle position="0 0 0.076" radius="0.02" color="#000000"></a-circle>
+    </a-box>
+  </a-entity>
+
+  <!-- Lighting -->
+  <a-light type="ambient" intensity="0.6"></a-light>
+  <a-light type="directional" intensity="0.7" position="2 4 2" shadow="cast: true"></a-light>
+</a-scene>
+
+<!-- HTML UI Overlay -->
+<div id="ui-overlay">
+  <!-- Initial Instructions -->
+  <div id="instructions" class="interactive">
+    <h1>🎲 AR Ludo</h1>
+    <p>Point your camera at a flat surface</p>
+    <p><strong>Tap to place the game board</strong></p>
+  </div>
+
+  <!-- Game HUD -->
+  <div id="hud">
+    <h2>🎮 Ludo Game</h2>
+    <p id="turn-info">Tap to place board</p>
+  </div>
+
+  <!-- Dice Roll Button -->
+  <button id="dice-btn" class="interactive">🎲<br />ROLL</button>
+
+  <!-- Dice Result (temporary display) -->
+  <div id="dice-result"></div>
+
+  <!-- Debug Info -->
+  <div id="debug" class="interactive">Initializing...</div>
+</div>
